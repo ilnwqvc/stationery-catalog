@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог канцтоваров</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+    <h1>Каталог канцтоваров</h1>
+    <p id="message" class="message" hidden></p>
+
+    <section>
+        <h2>Добавить товар</h2>
+        <form id="product-form" class="add-form">
+            <label>Название
+                <input name="name" required>
+            </label>
+            <label>Производитель
+                <select name="manufacturer" required></select>
+            </label>
+            <label>Категория
+                <select name="category" required></select>
+            </label>
+            <label>Цвет
+                <select name="color" required></select>
+            </label>
+            <label>Материал
+                <select name="material" required></select>
+            </label>
+            <label>Упаковка
+                <select name="packaging" required></select>
+            </label>
+            <label>Цена
+                <input type="number" name="price" min="0" required>
+            </label>
+            <label>Количество
+                <input type="number" name="quantity" min="0" required>
+            </label>
+            <button type="submit">Добавить</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Справочники</h2>
+        <div id="dictionary-grid" class="dictionary-grid"></div>
+    </section>
+
+    <section>
+        <h2>Поиск по тексту</h2>
+        <form id="text-search" class="search-form">
+            <select name="field">
+                <option value="name">Название</option>
+                <option value="manufacturer">Производитель</option>
+                <option value="category">Категория</option>
+                <option value="color">Цвет</option>
+                <option value="material">Материал</option>
+                <option value="packaging">Упаковка</option>
+            </select>
+            <input name="text" placeholder="Часть строки">
+            <button type="submit">Найти</button>
+        </form>
+
+        <h2>Поиск по интервалу</h2>
+        <form id="number-search" class="search-form">
+            <select name="field">
+                <option value="price">Цена</option>
+                <option value="quantity">Количество</option>
+            </select>
+            <input type="number" name="from" placeholder="От" required>
+            <input type="number" name="to" placeholder="До" required>
+            <button type="submit">Найти</button>
+        </form>
+    </section>
+
+    <section>
+        <div class="table-title">
+            <h2>Товары</h2>
+            <button id="show-all" type="button" class="link-button">Показать все</button>
+        </div>
+        <p id="empty-message" hidden>Записей не найдено</p>
+        <div id="table-wrap" class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Название</th>
+                    <th>Производитель</th>
+                    <th>Категория</th>
+                    <th>Цвет</th>
+                    <th>Материал</th>
+                    <th>Упаковка</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Действие</th>
+                </tr>
+                </thead>
+                <tbody id="products-body"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
