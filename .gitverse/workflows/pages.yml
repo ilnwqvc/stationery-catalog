@@ -2,7 +2,7 @@ name: Publish stationery catalog
 
 on:
   push:
-    branches: ["main"]
+    branches: ["master"]
   workflow_dispatch:
 
 jobs:
