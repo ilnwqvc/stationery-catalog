@@ -6,6 +6,6 @@
 
 ## Публикация
 
-GitVerse Pages публикует папку `public` из ветки `master`
+Workflow `.gitverse/workflows/pages.yml` публикует папку `public`
 
-После каждого push встроенный pipeline автоматически обновляет сайт
+После каждого push в ветку `master` pipeline автоматически обновляет сайт
