@@ -1,0 +1,29 @@
+param([int]$Port = 8093, [string]$Subdomain = $env:TUNA_SUBDOMAIN)
+$ErrorActionPreference = 'Stop'
+$workspaceRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$phpBinary = Join-Path $workspaceRoot '.tools\portable-web-build\runtime\php.exe'
+$tunaBinary = Join-Path $PSScriptRoot '.runtime\tuna\tuna.exe'
+if (!(Test-Path -LiteralPath $tunaBinary)) { $tunaBinary = (Get-Command tuna -ErrorAction Stop).Source }
+$phpArgs = @('-d', 'expose_php=0', '-d', 'display_errors=0', '-d', 'post_max_size=1M')
+if (Test-Path -LiteralPath $phpBinary) {
+    $ext = Join-Path (Split-Path $phpBinary -Parent) 'ext'
+    $phpArgs = @('-n', '-d', ('"extension_dir=' + $ext + '"'), '-d', 'extension=pdo_sqlite') + $phpArgs
+} else {
+    $phpBinary = (Get-Command php -ErrorAction Stop).Source
+}
+$phpArgs += @('-S', "127.0.0.1:$Port", '-t', ('"' + $PSScriptRoot + '\public"'))
+if (Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue) {
+    throw "Port $Port is busy. Stop the previous server or specify another -Port."
+}
+$env:APP_HTTPS = '1'
+$serverProcess = Start-Process -FilePath $phpBinary -ArgumentList $phpArgs -WindowStyle Hidden -PassThru
+try {
+    Start-Sleep -Seconds 1
+    if ($serverProcess.HasExited) { throw 'PHP could not start' }
+    Write-Host 'Keep this window open. Press Ctrl+C to stop the server and tunnel.'
+    $tunaArgs = @('http', "http://127.0.0.1:$Port")
+    if ($Subdomain) { $tunaArgs += "--subdomain=$Subdomain" }
+    & $tunaBinary @tunaArgs
+} finally {
+    if (!$serverProcess.HasExited) { Stop-Process -Id $serverProcess.Id }
+}
