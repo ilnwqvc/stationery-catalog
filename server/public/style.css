@@ -1,0 +1,145 @@
+body {
+    margin: 20px;
+    background: white;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    max-width: 1500px;
+    margin: auto;
+}
+
+section {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #777;
+}
+
+.add-form,
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.add-form label {
+    display: flex;
+    flex: 1 1 220px;
+    flex-direction: column;
+    gap: 4px;
+}
+
+input,
+select,
+button {
+    min-width: 0;
+    padding: 7px;
+    border: 1px solid #555;
+    font: inherit;
+}
+
+input {
+    flex: 1;
+}
+
+.dictionary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.dictionary-card {
+    padding: 10px;
+    border: 1px solid #999;
+}
+
+.dictionary-add {
+    display: flex;
+    gap: 8px;
+}
+
+.dictionary-card ul {
+    padding: 0;
+    list-style: none;
+}
+
+.dictionary-card li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+button {
+    background: #dddddd;
+    color: black;
+    cursor: pointer;
+}
+
+button.danger {
+    background: #f0d7d7;
+}
+
+button.small {
+    padding: 4px 7px;
+    font-size: 13px;
+}
+
+button:disabled {
+    color: #666666;
+    cursor: default;
+}
+
+.message {
+    padding: 10px;
+    border: 1px solid #777;
+    background: #eeeeee;
+}
+
+.table-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: collapse;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+th,
+td {
+    padding: 7px;
+    border: 1px solid #777;
+    text-align: left;
+}
+
+th {
+    background: #dddddd;
+}
+
+@media (max-width: 800px) {
+    .add-form,
+    .search-form {
+        flex-direction: column;
+    }
+
+    .dictionary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+.auth { max-width: 430px; margin: 60px auto; }
+.auth form, .auth label { display: flex; flex-direction: column; gap: 8px; }
+.auth label { margin-bottom: 12px; }

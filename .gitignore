@@ -2,3 +2,6 @@
 .vscode/
 *.log
 .ssh
+server/data/
+server/test-data/
+server/.runtime/
