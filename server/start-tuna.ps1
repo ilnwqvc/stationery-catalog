@@ -21,7 +21,7 @@ try {
     Start-Sleep -Seconds 1
     if ($serverProcess.HasExited) { throw 'PHP could not start' }
     Write-Host 'Keep this window open. Press Ctrl+C to stop the server and tunnel.'
-    $tunaArgs = @('http', "http://127.0.0.1:$Port")
+    $tunaArgs = @('http', "http://127.0.0.1:$Port", '--inspect=false', '--https-redirect')
     if ($Subdomain) { $tunaArgs += "--subdomain=$Subdomain" }
     & $tunaBinary @tunaArgs
 } finally {
