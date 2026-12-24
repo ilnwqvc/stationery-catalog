@@ -1,7 +1,7 @@
 const storageKey = 'stationery-catalog-data-v1';
 
 const fieldLabels = {
-    manufacturer: 'Производитель',
+    manufacturer: 'Производител',
     category: 'Категория',
     color: 'Цвет',
     material: 'Материал',
