@@ -1,4 +1,4 @@
-param([int]$Port = 8093, [string]$Subdomain = $env:TUNA_SUBDOMAIN)
+param([int]$Port = 8093, [string]$Subdomain = $env:TUNA_SUBDOMAIN
 $ErrorActionPreference = 'Stop'
 $workspaceRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $phpBinary = Join-Path $workspaceRoot '.tools\portable-web-build\runtime\php.exe'
