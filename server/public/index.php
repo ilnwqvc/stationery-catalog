@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         setcookie(session_name(), '', ['expires' => time() - 3600, 'path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax']);
         redirect('./auth.php');
     }
-    // транзакция исключает удаление справочника одновременно с добавлением товара
+    // транзакция исключает удаление справочника одновременно с добавлением товар
     $db->exec('BEGIN IMMEDIATE');
     try {
         if ($action === 'add_product') {
