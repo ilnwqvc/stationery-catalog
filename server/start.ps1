@@ -1,4 +1,4 @@
-param([int]$Port = 8091, [switch]$Https)
+param([int]$Port = 8091, [switch]$Https
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $workspaceRoot = Split-Path $projectRoot -Parent
