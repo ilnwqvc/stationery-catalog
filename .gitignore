@@ -5,3 +5,4 @@
 server/data/
 server/test-data/
 server/.runtime/
+.pot
