@@ -70,12 +70,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $mode === 'register' ? 'Регистрация' : 'Вход' ?> | Каталог канцтовароввввв</title>
+    <title><?= $mode === 'register' ? 'Регистрация' : 'Вход' ?> | Каталог канцтоваров</title>
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <main class="auth">
-    <h1>Каталог канцтоваров</h1>
+    <h1>Каталог канцтоваров!</h1>
     <h2><?= $mode === 'register' ? 'Регистрация' : 'Вход' ?></h2>
     <?php if ($error): ?><p class="message"><?= h($error) ?></p><?php endif ?>
     <form method="post">
