@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// база и сессии находятся вне папки, доступной через веб
+// база и сессии находятся вне папки, доступной через вебб
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 ini_set('session.use_strict_mode', '1');
