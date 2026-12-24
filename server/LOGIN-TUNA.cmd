@@ -1,3 +1,3 @@
 @echo off
 "%~dp0.runtime\tuna\tuna.exe" login
-paus
+pause
