@@ -1,7 +1,9 @@
 param([int]$Port = 8093, [string]$Subdomain = $env:TUNA_SUBDOMAIN)
 $ErrorActionPreference = 'Stop'
 $deployScript = Join-Path $PSScriptRoot 'auto-deploy.ps1'
-& $deployScript -Once
+$runnerDir = Join-Path $PSScriptRoot '.runtime\gitverse-runner'
+$runnerRegistered = Test-Path -LiteralPath (Join-Path $runnerDir '.runner')
+if (!$runnerRegistered) { & $deployScript -Once }
 $deployProcess = $null
 $workspaceRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $phpBinary = Join-Path $workspaceRoot '.tools\portable-web-build\runtime\php.exe'
@@ -23,9 +25,14 @@ $serverProcess = Start-Process -FilePath $phpBinary -ArgumentList $phpArgs -Wind
 try {
     Start-Sleep -Seconds 1
     if ($serverProcess.HasExited) { throw 'PHP could not start' }
-    $deployArgs = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -ParentProcessId {1}' -f $deployScript, $PID
-    $deployProcess = Start-Process -FilePath 'powershell.exe' -ArgumentList $deployArgs -WindowStyle Hidden -PassThru
-    Write-Host 'Auto-deploy: checking origin/master every 30 seconds. Log: server/.runtime/deploy.log'
+    if ($runnerRegistered) {
+        $deployProcess = Start-Process -FilePath (Join-Path $runnerDir 'act_runner.exe') -ArgumentList '--config config.yaml daemon' -WorkingDirectory $runnerDir -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runnerDir 'runner-out.log') -RedirectStandardError (Join-Path $runnerDir 'runner-error.log')
+        Write-Host 'Auto-deploy: GitVerse CI/CD runner is running. Workflow: Deploy home PHP server'
+    } else {
+        $deployArgs = '-NoProfile -ExecutionPolicy Bypass -File "{0}" -ParentProcessId {1}' -f $deployScript, $PID
+        $deployProcess = Start-Process -FilePath 'powershell.exe' -ArgumentList $deployArgs -WindowStyle Hidden -PassThru
+        Write-Host 'Runner is not registered yet; using the previous Git update loop temporarily'
+    }
     Write-Host 'Keep this window open. Press Ctrl+C to stop the server and tunnel.'
     $tunaArgs = @('http', "http://127.0.0.1:$Port", '--inspect=false', '--https-redirect')
     if ($Subdomain) { $tunaArgs += "--subdomain=$Subdomain" }

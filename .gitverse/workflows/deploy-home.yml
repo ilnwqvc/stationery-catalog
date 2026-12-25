@@ -1,0 +1,23 @@
+name: Deploy home PHP server
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    if: gitverse.ref == 'refs/heads/master'
+    runs-on: stationery-home
+    timeout-minutes: 5
+    steps:
+      - name: Deploy commit and check PHP server
+        shell: powershell
+        env:
+          DEPLOY_SHA: ${{ gitverse.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:STATIONERY_ROOT) { throw 'Runner has no STATIONERY_ROOT setting' }
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:STATIONERY_ROOT\server\deploy-from-ci.ps1" -Commit $env:DEPLOY_SHA
+          exit $LASTEXITCODE
