@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!doctype html>
 <html lang="ru">
 <head>
-    <!-- home-server-autodeploy -->
+    <!-- gitverse-ci-home-deploy -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $mode === 'register' ? 'Регистрация' : 'Вход' ?> | Каталог канцтоваров</title>
