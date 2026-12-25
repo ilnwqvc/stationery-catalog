@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 <main class="auth">
-    <h1>Каталог канцтоваров!</h1>
+    <h1>Каталог канцтоваров!!</h1>
     <h2><?= $mode === 'register' ? 'Регистрация' : 'Вход' ?></h2>
     <?php if ($error): ?><p class="message"><?= h($error) ?></p><?php endif ?>
     <form method="post">
