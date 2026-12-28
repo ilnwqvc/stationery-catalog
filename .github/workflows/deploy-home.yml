@@ -1,0 +1,25 @@
+name: Deploy home PHP server
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: home-server
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: [self-hosted, Windows, X64, stationery-home]
+    timeout-minutes: 5
+    steps:
+      - name: Deploy commit and check PHP server
+        shell: powershell
+        env:
+          DEPLOY_SHA: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:STATIONERY_ROOT) { throw 'Runner has no STATIONERY_ROOT setting' }
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:STATIONERY_ROOT\server\deploy-from-ci.ps1" -Commit $env:DEPLOY_SHA
+          exit $LASTEXITCODE
