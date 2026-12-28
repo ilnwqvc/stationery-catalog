@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $query = $db->prepare('INSERT INTO auth_attempts (bucket, attempts, expires) VALUES (?, 1, ?)
             ON CONFLICT(bucket) DO UPDATE SET attempts = attempts + 1');
         foreach ($buckets as $bucket) $query->execute([$bucket, time() + 900]);
-        $validName = preg_match('/^[a-z0-9_]{3,32}$/D', $username) === 1;
+        $validName = validUsername($username);
         if ($mode === 'register') {
             if (!$validName || strlen($password) < 10 || strlen($password) > 72) {
                 $error = 'Логин: 3–32 латинские буквы, цифры или _. Пароль: от 10 до 72 байт';

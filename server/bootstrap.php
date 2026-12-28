@@ -17,9 +17,7 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 header('X-Frame-Options: DENY');
 
-function h($value): string {
-    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
+require __DIR__ . '/functions.php';
 function redirect(string $path): void {
     header('Location: ' . $path, true, 303);
     exit;
@@ -32,10 +30,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
     && (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'], $_POST['csrf']))) {
     http_response_code(403);
     exit('Форма устарела, обновите страницу');
-}
-function input(string $key): string {
-    $value = $_POST[$key] ?? '';
-    return is_string($value) ? trim($value) : '';
 }
 
 set_exception_handler(function (Throwable $error): void {
@@ -78,9 +72,7 @@ $db->exec('CREATE TABLE IF NOT EXISTS auth_attempts (
     bucket TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires INTEGER NOT NULL
 )');
 $db->exec('DELETE FROM auth_attempts WHERE expires < ' . time());
-$db->sqliteCreateFunction('contains_text', static function ($value, $needle): int {
-    return preg_match('~' . preg_quote((string) $needle, '~') . '~iu', (string) $value) === 1 ? 1 : 0;
-}, 2);
+$db->sqliteCreateFunction('contains_text', 'containsText', 2);
 
 $dictionaryFields = [
     'manufacturer' => 'Производитель', 'category' => 'Категория',

@@ -14,6 +14,22 @@ jobs:
     runs-on: [self-hosted, Windows, X64, stationery-home]
     timeout-minutes: 5
     steps:
+      - name: Get tested commit
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: PHP syntax and unit tests
+        shell: powershell
+        run: |
+          $php = Join-Path (Split-Path $env:STATIONERY_ROOT -Parent) '.tools\portable-web-build\runtime\php.exe'
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File server/tests/run.ps1 -Suite unit -PhpPath $php
+          exit $LASTEXITCODE
+      - name: Integration tests with temporary database
+        shell: powershell
+        run: |
+          $php = Join-Path (Split-Path $env:STATIONERY_ROOT -Parent) '.tools\portable-web-build\runtime\php.exe'
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File server/tests/run.ps1 -Suite integration -PhpPath $php
+          exit $LASTEXITCODE
       - name: Deploy commit and check PHP server
         shell: powershell
         env:
