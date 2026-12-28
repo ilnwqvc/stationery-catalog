@@ -156,7 +156,7 @@ $products = $query->fetchAll();
     </section>
 
     <section>
-        <h2>Справочники</h2>
+        <h2>Справочникии</h2>
         <div class="dictionary-grid">
             <?php foreach ($dictionaryFields as $fieldName => $fieldLabel): ?>
                 <div class="dictionary-card">
