@@ -8,10 +8,10 @@ START-INTERNET.cmd уже настроен на постоянный поддо�
 
 ## Автодеплой домашнего сервера
 
-Workflow .gitverse/workflows/deploy-home.yml запускается в GitVerse после push в master
-Локальный GitVerse Runner с меткой stationery-home выполняет задачу на домашнем компьютере
+Workflow .github/workflows/deploy-home.yml запускается в GitHub Actions после push в master
+Локальный GitHub Runner с меткой stationery-home выполняет задачу на домашнем компьютере
 Деплой проверяет PHP, применяет коммит из события и проверяет HTTP-ответ страницы входа
-Результат задачи доступен во вкладке CI/CD репозитория
+Результат задачи доступен во вкладке Actions репозитория ilnwqvc/stationery-catalog
 START-INTERNET.cmd запускает зарегистрированный раннер вместе с PHP и Tuna
 PHP читает обновленные файлы при следующем запросе, публичный webhook не требуется
 На этом компьютере раннер уже зарегистрирован как stationery-home-pc
@@ -23,9 +23,10 @@ PHP читает обновленные файлы при следующем з�
 При ошибке CI/CD задание завершается с ошибкой; после исправления его можно перезапустить
 Изменения скриптов запуска применяются после перезапуска START-INTERNET.cmd
 
-Регистрация на этом компьютере: сохранить токен из настроек репозитория в server/.runtime/runner-token.txt
-Затем выполнить powershell -ExecutionPolicy Bypass -File server/register-runner.ps1
-Файл .runner и настройки раннера находятся в исключенной из Git папке .runtime/gitverse-runner
+GitHub Runner находится в исключенной из Git папке .runtime/github-runner
+Он уже зарегистрирован на этом компьютере, START-INTERNET.cmd выбирает его автоматически
+При необходимости отдельно запустить: powershell -ExecutionPolicy Bypass -File server/start-github-runner.ps1
+Старый GitVerse Runner сохранен в .runtime/gitverse-runner, но при наличии GitHub Runner не запускается
 Раннер привязывать только к этому репозиторию, задания запускаются только из master, без pull_request
 
 ## Локальный запуск
